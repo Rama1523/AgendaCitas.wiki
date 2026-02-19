@@ -1,10 +1,10 @@
-1. Introducción 
+# 1. Introducción 
 
-1.1 Propósito 
+## 1.1 Propósito 
 
 El propósito de este manual es proporcionar una descripción técnica detallada del sistema AgendaCitas . Este documento sirve como guía para desarrolladores y administradores de sistemas encargados del mantenimiento, escalabilidad y despliegue de la aplicación. Se detallan la arquitectura de la solución, la lógica de negocio basada en objetos persistentes (XPO) y la configuración de la interfaz de usuario mediante el Model Editor. 
 
-1.2 Alcance 
+## 1.2 Alcance 
 
 Este manual cubre los siguientes aspectos técnicos: 
 
@@ -18,7 +18,7 @@ Este manual cubre los siguientes aspectos técnicos:
 
     Personalización de la interfaz web y controladores de lógica específica. 
 
-1.3 Publico Objetivo 
+## 1.3 Publico Objetivo 
 
 Este documento está dirigido a: 
 
@@ -30,9 +30,9 @@ Este documento está dirigido a:
 
  
 
-2. Descripción general del sistema 
+# 2. Descripción general del sistema 
 
-2.1 Arquitectura 
+## 2.1 Arquitectura 
 
 El sistema AgendaCitas utiliza una arquitectura modular basada en el framework DevExpress XAF (v21.2). La lógica se centraliza en un módulo base y se extiende hacia plataformas específicas (Web y Windows Desktop), permitiendo que el 80% del código sea reutilizable entre ambas interfaces. 
 
@@ -50,7 +50,7 @@ La solución está organizada en los siguientes 6 proyectos:
 
     ValidarDatos: Proyecto especializado en la subida de datos en formato XSLX. 
 
-2.2 Tecnologías utilizadas 
+## 2.2 Tecnologías utilizadas 
 
  
 
@@ -64,11 +64,11 @@ La solución está organizada en los siguientes 6 proyectos:
 
     Entornos de Ejecución: Internet Information Services (IIS) para Web y entorno Windows para Win. 
 
-2.3 Dependencias 
+## 2.3 Dependencias 
 
 El sistema AgendaCitas ha sido desarrollado utilizando exclusivamente la suite de componentes de DevExpress v21.2. Al ser una solución basada en el framework XAF, las dependencias se gestionan de manera integrada, eliminando la necesidad de librerías externas adicionales, salvo los conectores nativos de base de datos. 
 
-A. Core Framework (DevExpress XAF) 
+### A. Core Framework (DevExpress XAF) 
 
     DevExpress.ExpressApp.v21.2: Motor principal encargado de la generación dinámica de la interfaz de usuario y la orquestación de módulos. 
 
@@ -76,13 +76,13 @@ A. Core Framework (DevExpress XAF)
 
     DevExpress.ExpressApp.Validation: Procesa las reglas de integridad de datos definidas mediante atributos (ej. [RuleRequiredField]). 
 
-B. Capa de Persistencia y Datos (XPO) 
+### B. Capa de Persistencia y Datos (XPO) 
 
     DevExpress.Xpo.v21.2: ORM utilizado para el mapeo de objetos C# hacia SQL Server 2014. Gestiona automáticamente la creación de tablas, índices y relaciones. 
 
     System.Data.SqlClient: Proveedor de datos de .NET necesario para la comunicación física con la instancia de SQL Server. 
 
-C. Módulos de Extensión y UI 
+### C. Módulos de Extensión y UI 
 
     DevExpress.ExpressApp.FileAttachment: Módulo encargado de la gestión de archivos adjuntos, fundamental para la carga de documentos. 
 
@@ -96,11 +96,11 @@ C. Módulos de Extensión y UI
 
  
 
-3. Guía de instalación 
+# 3. Guía de instalación 
 
  
 
-3.1 Requisitos previos 
+## 3.1 Requisitos previos 
 
 Antes de iniciar la instalación, asegúrese de contar con los siguientes elementos: 
 
@@ -112,60 +112,14 @@ Antes de iniciar la instalación, asegúrese de contar con los siguientes elemen
 
     Binarios del Proyecto: La carpeta de publicación generada desde el proyecto 
 
-3.2 Requisitos del sistema 
+## 3.2 Requisitos del sistema 
 
 Para un rendimiento óptimo del ecosistema DevExpress XAF, se recomiendan los siguientes parámetros mínimos: 
-
-Componentes 
+<img width="606" height="156" alt="imagen" src="https://github.com/user-attachments/assets/f0c4bc8f-79e9-4e70-84f6-272c23ce4a68" />
 	
-
-Requisito mínimo 
-	
-
-Requisito Recomendado 
-
-CPU 
-	
-
-2 Cores (2.0GHz) 
-	
-
-4 Cores+ 
-
-RAM 
-	
-
-4 GB  
-	
-
-8 GB+ 
-
-Sistema Operativo/ Servidor 
-	
-
-Windows7 /Windows Server2012R2 
-	
-
-Windows10+/Windows Server 2019+ 
-
-Base de datos 
-	
-
-SQLServer2014 Express 
-	
-
-SQLServer2014 Enterprise/Standar 
-
-Navegador 
-	
-
-Chrome, Edge, Firefox 
-	
-
-- 
 
  
-3.3 Pasos de instalación 
+## 3.3 Pasos de instalación 
 
  
 
@@ -183,9 +137,9 @@ En esta solución, la instalación está simplificada gracias a la capacidad de 
 
  
 
-4. Guía de configuración 
+# 4. Guía de configuración 
 
-4.1 Parámetros de configuración 
+## 4.1 Parámetros de configuración 
 
 Aunque gran parte de la configuración es automática, el comportamiento del sistema se ajusta en dos puntos clave que tú controlas desde el código: 
 
@@ -197,7 +151,7 @@ Aunque gran parte de la configuración es automática, el comportamiento del sis
 
  
 
-4.2 Configuración del entorno 
+## 4.2 Configuración del entorno 
 
 Para que el sistema opere correctamente en el entorno de SQL Server 2014, se han establecido las siguientes configuraciones automáticas: 
 
@@ -209,7 +163,7 @@ Para que el sistema opere correctamente en el entorno de SQL Server 2014, se han
 
  
 
-4.3 Integración de servicios externos 
+## 4.3 Integración de servicios externos 
 
  
 
@@ -229,43 +183,14 @@ El sistema está diseñado para ser modular. Actualmente, la integración princi
 
  
 
-5. Guía de uso 
+# 5. Guía de uso 
 
-5.1 Descripciones generales de la interfaz de usuario 
+## 5.1 Descripciones generales de la interfaz de usuario 
 
- 
-
-Barra de navegación: 
-
-La barra de navegación está situada al lado izquierdo de la interfaz, con esta podremos movernos entre las distintas secciones  
+ <img width="545" height="558" alt="imagen" src="https://github.com/user-attachments/assets/5600f37d-944c-491e-b4df-b53d3b77b356" />
 	
 
- 
-
-Área de trabajo:  
-
-Muestra las vistas de lista (Grids) y los formularios de detalle. 
-	
-
- 
-
-Barra de Herramientas: 
-
-Contiene las acciones automáticas de XAF: Nuevo, Guardar, Eliminar, Buscar y Exportar. 
-	
-
- 
-
-Buscadores Dinámicos: 
-
-En la parte superior de cada columna de las tablas, el usuario puede filtrar datos en tiempo real. 
-	
-
- 
-
- 
-
-5.2 Autenticación de usuario 
+## 5.2 Autenticación de usuario 
 
 El sistema cuenta con un módulo de seguridad robusto: 
 
@@ -277,7 +202,7 @@ El sistema cuenta con un módulo de seguridad robusto:
 
  
 
-5.3 Funcionalidad Principal 
+## 5.3 Funcionalidad Principal 
 
     Registro de Negocios: Permite crear y editar la información base de los comercios. 
 
@@ -287,13 +212,13 @@ El sistema cuenta con un módulo de seguridad robusto:
 
  
 
-5.4 Funcionalidad Principal 
-
- 
+## 5.4 Funcionalidad Principal 
 
     Carga de Archivos: A través de un botón específico, el usuario sube un archivo .xlsx. 
 
  
+<img width="514" height="115" alt="imagen" src="https://github.com/user-attachments/assets/40ed9770-edef-4fcd-a8a5-36a8f74a7fcd" />
+
 
     Proceso de Validación Técnica: Antes de registrar cualquier fila en la base de datos, el sistema invoca la clase ValidarString del proyecto ValidarDatos. 
 
@@ -301,15 +226,15 @@ El sistema cuenta con un módulo de seguridad robusto:
 
     Persistencia Atómica: Una vez que la validación es exitosa, XPO inserta los registros masivamente en SQL Server 2014. 
 
-6. Esquema de base de datos 
 
-6.1 Diagrama Entidad-Relación 
+# 6. Esquema de base de datos 
 
- 
+## 6.1 Diagrama Entidad-Relación 
 
- 
+<img width="289" height="267" alt="imagen" src="https://github.com/user-attachments/assets/809983b9-9a62-4e19-984f-c93474b13810" />
 
-6.2 Definición de Tablas 
+
+## 6.2 Definición de Tablas 
 
 Negocios: Oid, Id, Negocio, Ubicacion, Fecha, Horario, Ambito 
 
@@ -360,76 +285,8 @@ El objetivo del plan es verificar la integridad de la carga masiva desde Excel, 
     Restricciones de seguridad por usuario (Administrador, Supervisor, Empleado, Cliente). 
 
 7.2 Casos de prueba 
-
  
-
-ID 
-	
-
-Escenario 
-	
-
-Procedimiento 
-	
-
-Resultado Esperado 
-
-C-01 
-	
-
-Carga archivo .xslx sin datos 
-	
-
-Intentar subir un .xslx recién creado sin introducir nada. 
-	
-
-ValidarDatos detecta el error y aborta la carga antes de tocar SQL. 
-
-C-02 
-	
-
-Acceso de Usuario Empleado 
-	
-
-Iniciar sesión como Empleado e intentar borrara Cita. 
-	
-
-El Empleado no podrá ver el botón de eliminación de cita 
-
-C-03 
-	
-
-Persistencia de Herencia 
-	
-
-Crear una "Cita Peluquería". 
-	
-
-Deben salir todos los campos de “Cita Base” más los de la propia cita creada 
-
-C-04 
-	
-
-Cruze de Sucursales 
-	
-
-Con un usuario empleado intenta acceder a citas de otras sucursales 
-	
-
-El empleado no podrá ver las citas de otras sucursales  
-
-C-05 
-	
-
-Solapado de horarios 
-	
-
-Intenta crear una cita que se solape con una ya reservada por otro cliente en esa misma sucursal 
-	
-
-El sistema te dará un error y te avisará que ese rango se está solapando con otra reserva 
-
- 
+<img width="542" height="352" alt="imagen" src="https://github.com/user-attachments/assets/ee95d5f0-d093-40e6-b72c-cc63d43deda5" />
 
 7.3 Resultados de las pruebas 
 
