@@ -1,3 +1,13 @@
+* [1. Inicio de Sesión](#1-Inicio-de-Sesión)
+* [2. Pedir cita](#2-Pedir-cita)
+* [3. Calendario ](#3-Calendario)
+* [4. Crear usuarios](#4-Crear-usuarios)
+* [5. Funciones adicionales](#5-Funciones-adicionales)
+* [6. Posibles Errores ](#6-Posibles-Errores)
+
+
+
+
 # 1. Inicio de Sesión 
 
 <img width="613" height="346" alt="imagen" src="https://github.com/user-attachments/assets/f97a916d-4aff-4b9b-b216-fc22ead41086" />
